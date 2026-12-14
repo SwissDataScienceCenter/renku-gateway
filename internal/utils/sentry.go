@@ -3,6 +3,7 @@ package utils
 import (
 	"context"
 	"errors"
+	"log/slog"
 	"strings"
 
 	"github.com/getsentry/sentry-go"
@@ -61,6 +62,11 @@ func TracesSampler(sampleRate float64) sentry.TracesSampler {
 					// This request is coming from renku-ui-server, reduce sample rate
 					return reducedSampleRate
 				}
+			}
+			if r.URL.EscapedPath() == "/api/data/alerts" {
+				// This request hits "/api/data/alerts", reduce sample rate
+				slog.Warn("MATCH", "url", r.URL.String())
+				return reducedSampleRate
 			}
 		}
 		// Inherit decision from a local parent span (same process).
