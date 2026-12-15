@@ -5,16 +5,16 @@ go 1.27.3
 tool github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen
 
 require (
-	github.com/getkin/kin-openapi v0.153.0
-	github.com/getsentry/sentry-go v0.50.0
-	github.com/getsentry/sentry-go/echo v0.50.0
+	github.com/getkin/kin-openapi v0.154.0
+	github.com/getsentry/sentry-go v0.50.1
+	github.com/getsentry/sentry-go/echo v0.50.1
 	github.com/go-jose/go-jose/v4 v4.1.9
 	github.com/golang-jwt/jwt/v4 v4.5.2
 	github.com/google/go-cmp v0.7.0
 	github.com/gorilla/securecookie v1.1.2
 	github.com/hashicorp/go-retryablehttp v0.7.8
 	github.com/labstack/echo-prometheus v0.0.1
-	github.com/labstack/echo/v5 v5.4.7
+	github.com/labstack/echo/v5 v5.5.0
 	github.com/mitchellh/mapstructure v1.5.0
 	github.com/oapi-codegen/runtime v1.10.0
 	github.com/oklog/ulid/v2 v2.1.2
