@@ -62,6 +62,10 @@ func TracesSampler(sampleRate float64) sentry.TracesSampler {
 					return reducedSampleRate
 				}
 			}
+			if r.URL.EscapedPath() == "/api/data/alerts" {
+				// This request hits "/api/data/alerts", reduce sample rate
+				return reducedSampleRate
+			}
 		}
 		// Inherit decision from a local parent span (same process).
 		if ctx.Parent != nil {
